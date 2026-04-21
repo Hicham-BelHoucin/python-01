@@ -1,44 +1,51 @@
-import numpy as np
 from PIL import Image
+import numpy as np
 import os
 
 
-def ft_load(path: str) -> np.array:
+def ft_load(path: str) -> np.ndarray:
     """
-    Loads an image from the specified path, prints its shape, 
-    and returns its pixel content in RGB format.
+    Loads an image, prints its format, and its pixels content in RGB format.
+
+    Args:
+        path: The path to the image file.
+
+    Returns:
+        The image as a numpy array.
     """
     try:
-        # Check if path exists and is a file
         if not os.path.exists(path):
-            raise FileNotFoundError(f"The file {path} does not exist.")
-        
-        # Open the image
-        img = Image.open(path)
-        
-        # Ensure the image is in RGB format (3 channels)
-        # Even if the source is JPG/JPEG, this guarantees the shape (x, y, 3)
-        img_rgb = img.convert("RGB")
-        
-        # Convert to numpy array for manipulation and shape retrieval
-        data = np.array(img_rgb)
-        
-        print(f"The shape of image is: {data.shape}")
-        
-        return data
+            raise AssertionError("File not found.")
 
+        with Image.open(path) as img:
+            img_rgb = img.convert('RGB')
+            arr = np.array(img_rgb)
+
+            print(f"The shape of image is: {arr.shape}")
+            print(arr)
+            return arr
+
+    except AssertionError as e:
+        print(f"AssertionError: {e}")
+        return []
+    except KeyboardInterrupt:
+        print("\nUser interrupted execution.")
+        return []
+    except Image.UnidentifiedImageError:
+        print("Error: Cannot identify image file (corrupted or unsupported).")
+        return []
+    except PermissionError:
+        print("Error: Permission denied.")
+        return []
     except Exception as e:
-        # Provide a clear error message as required by the subject
         print(f"Error: {e}")
-        return None
+        return []
 
 
 def main():
     """
-    Internal tester to verify the loading logic.
+    Main function.
     """
-    # Replace with your actual image path for testing
-    # print(ft_load("landscape.jpg"))
     pass
 
 

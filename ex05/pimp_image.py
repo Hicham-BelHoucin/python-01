@@ -2,74 +2,71 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def ft_invert(array) -> np.array:
+def _display(array: np.ndarray, title: str):
+    """Helper to display image."""
+    try:
+        plt.imshow(array)
+        plt.title(title)
+        plt.axis('off')
+        plt.show()
+    except KeyboardInterrupt:
+        pass
+    except Exception:
+        pass
+
+
+def ft_invert(array: np.ndarray) -> np.ndarray:
     """
     Inverts the color of the image received.
-    Allowed operators: =, +, -, *
     """
-    # Inversion: 255 - current_value
     res = 255 - array
-    plt.imshow(res)
-    plt.show()
+    _display(res, "Figure VIII.2: Invert")
     return res
 
 
-def ft_red(array) -> np.array:
+def ft_red(array: np.ndarray) -> np.ndarray:
     """
-    Applies a red filter to the image.
-    Allowed operators: =, *
+    Keeps only the red color channel.
     """
-    # Keep Red (channel 0), zero out Green (1) and Blue (2)
-    # Using *= 1 for Red and *= 0 for others to stick to allowed operators
     res = array.copy()
     res[:, :, 1] = res[:, :, 1] * 0
     res[:, :, 2] = res[:, :, 2] * 0
-    plt.imshow(res)
-    plt.show()
+    _display(res, "Figure VIII.3: Red")
     return res
 
 
-def ft_green(array) -> np.array:
+def ft_green(array: np.ndarray) -> np.ndarray:
     """
-    Applies a green filter to the image.
-    Allowed operators: =, -
+    Keeps only the green color channel.
     """
-    # Keep Green (channel 1), remove Red (0) and Blue (2)
-    # Using -= current_value to set them to zero
     res = array.copy()
     res[:, :, 0] = res[:, :, 0] - res[:, :, 0]
     res[:, :, 2] = res[:, :, 2] - res[:, :, 2]
-    plt.imshow(res)
-    plt.show()
+    _display(res, "Figure VIII.4: Green")
     return res
 
 
-def ft_blue(array) -> np.array:
+def ft_blue(array: np.ndarray) -> np.ndarray:
     """
-    Applies a blue filter to the image.
-    Allowed operators: =
+    Keeps only the blue color channel.
     """
-    # Keep Blue (channel 2), set others to 0 using only assignment
     res = array.copy()
     res[:, :, 0] = 0
     res[:, :, 1] = 0
-    plt.imshow(res)
-    plt.show()
+    _display(res, "Figure VIII.5: Blue")
     return res
 
 
-def ft_grey(array) -> np.array:
+def ft_grey(array: np.ndarray) -> np.ndarray:
     """
-    Applies a grey filter to the image.
-    Allowed operators: =, /
+    Converts the image to grayscale.
     """
-    # Simple grayscale: average of channels or picking one
-    # Picking Red channel and duplicating across all 3
-    red_channel = array[:, :, 0] / 1
-    # Create 3D array by repeating the 2D channel
-    res = np.stack([red_channel, red_channel, red_channel], axis=2)
-    # Convert to uint8 to ensure it displays correctly as an image
-    res = res.astype(np.uint8)
-    plt.imshow(res)
-    plt.show()
+    res = array.copy()
+    s = np.sum(array, axis=2) / 3
+
+    res[:, :, 0] = s
+    res[:, :, 1] = s
+    res[:, :, 2] = s
+
+    _display(res, "Figure VIII.6: Grey")
     return res
